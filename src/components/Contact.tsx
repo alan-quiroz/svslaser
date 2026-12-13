@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { MessageCircle, Instagram, MapPin, Clock, Mail, PhoneCall, Send, CheckCircle2 } from 'lucide-react';
-import { CONTACT, whatsappLink } from '@/content';
+import { MessageCircle, Instagram, MapPin, Clock, Mail, Send, CheckCircle2 } from 'lucide-react';
+import { CONTACT, WHATSAPP_NUMBER_2, whatsappLink } from '@/content';
 import { useReveal } from '@/hooks/useReveal';
 import SectionHeading from '@/components/SectionHeading';
 
@@ -13,13 +13,17 @@ interface FormState {
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
+function isValidEmail(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}
+
 function validate(values: FormState): FormErrors {
   const errors: FormErrors = {};
   if (values.name.trim().length < 2) {
     errors.name = 'Ingresá tu nombre.';
   }
   const contact = values.contact.trim();
-  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+  const isEmail = isValidEmail(contact);
   const isPhone = /^\+?[\d\s()-]{7,20}$/.test(contact);
   if (!isEmail && !isPhone) {
     errors.contact = 'Ingresá un email o teléfono válido.';
@@ -35,7 +39,7 @@ export default function Contact() {
   const body = useReveal<HTMLDivElement>();
   const [values, setValues] = useState<FormState>({ name: '', contact: '', message: '' });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedVia, setSubmittedVia] = useState<'email' | 'whatsapp' | null>(null);
 
   const set = (field: keyof FormState) => (value: string) => {
     setValues((v) => ({ ...v, [field]: value }));
@@ -48,9 +52,23 @@ export default function Contact() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const summary = `Hola, soy ${values.name.trim()}.\nContacto: ${values.contact.trim()}\n\n${values.message.trim()}`;
-    window.open(whatsappLink(summary), '_blank', 'noopener,noreferrer');
-    setSubmitted(true);
+    const emailOrPhone = values.contact.trim();
+    const summary = `Hola, soy ${values.name.trim()}.\nContacto: ${emailOrPhone}\n\n${values.message.trim()}`;
+
+    if (isValidEmail(emailOrPhone)) {
+      const subject = `Consulta web de ${values.name.trim()}`;
+      const gmailUrl = new URL('https://mail.google.com/mail/');
+      gmailUrl.searchParams.set('view', 'cm');
+      gmailUrl.searchParams.set('fs', '1');
+      gmailUrl.searchParams.set('to', CONTACT.email);
+      gmailUrl.searchParams.set('su', subject);
+      gmailUrl.searchParams.set('body', summary);
+      window.open(gmailUrl.toString(), '_blank', 'noopener,noreferrer');
+      setSubmittedVia('email');
+    } else {
+      window.open(whatsappLink(summary), '_blank', 'noopener,noreferrer');
+      setSubmittedVia('whatsapp');
+    }
     setValues({ name: '', contact: '', message: '' });
   };
 
@@ -85,21 +103,21 @@ export default function Contact() {
                 <MessageCircle className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-white">WhatsApp</p>
+                <p className="text-sm font-semibold text-white">WhatsApp 1</p>
                 <p className="text-sm text-slate-400">{CONTACT.whatsapp}</p>
               </div>
             </a>
 
             <a
-              href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}
+              href={whatsappLink('Hola, quisiera hacer una consulta.', WHATSAPP_NUMBER_2)}
               className="group flex items-center gap-4 rounded-2xl border border-white/8 bg-ink-900/70 p-5 transition-all duration-300 hover:border-ember-400/40"
             >
               <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ember-400/10 text-ember-300">
-                <PhoneCall className="h-5 w-5" />
+                <MessageCircle className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-white">Teléfono</p>
-                <p className="text-sm text-slate-400">{CONTACT.phone}</p>
+                <p className="text-sm font-semibold text-white">WhatsApp 2</p>
+                <p className="text-sm text-slate-400">{CONTACT.whatsapp2}</p>
               </div>
             </a>
 
@@ -234,13 +252,15 @@ export default function Contact() {
                 Enviar consulta
               </button>
 
-              {submitted && (
+              {submittedVia && (
                 <p
                   className="flex items-center gap-2 rounded-xl border border-ember-400/30 bg-ember-400/10 px-4 py-3 text-sm text-ember-100"
                   role="status"
                 >
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  Abrimos WhatsApp con tu consulta lista para enviar. Si no se abrió, escribinos directamente.
+                  {submittedVia === 'email'
+                    ? 'Abrimos Gmail con tu consulta lista para revisar y enviar.'
+                    : 'Abrimos WhatsApp con tu consulta lista para enviar.'}
                 </p>
               )}
             </div>

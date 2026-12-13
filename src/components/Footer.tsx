@@ -1,5 +1,5 @@
 import { Instagram, MessageCircle } from 'lucide-react';
-import { NAV_LINKS, CONTACT, FOOTER, whatsappLink } from '@/content';
+import { NAV_LINKS, CONTACT, FOOTER, WHATSAPP_NUMBER_2, whatsappLink } from '@/content';
 
 export default function Footer() {
   return (
@@ -23,7 +23,16 @@ export default function Footer() {
                 target={whatsappLink('Hola') === '#contacto' ? undefined : '_blank'}
                 rel="noopener noreferrer"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-400 transition-all duration-300 hover:border-ember-400/50 hover:text-ember-300"
-                aria-label="WhatsApp"
+                aria-label="WhatsApp 1"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
+              <a
+                href={whatsappLink('Hola, quisiera hacer una consulta.', WHATSAPP_NUMBER_2)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-400 transition-all duration-300 hover:border-ember-400/50 hover:text-ember-300"
+                aria-label="WhatsApp 2"
               >
                 <MessageCircle className="h-4 w-4" />
               </a>
@@ -64,7 +73,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-3 text-sm text-slate-400">
               <li>{CONTACT.location}</li>
               <li><a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-ember-300">{CONTACT.email}</a></li>
-              <li><a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`} className="transition-colors hover:text-ember-300">{CONTACT.phone}</a></li>
+              <li><a href={whatsappLink('Hola, quisiera hacer una consulta.', WHATSAPP_NUMBER_2)} className="transition-colors hover:text-ember-300">WhatsApp 2: {CONTACT.whatsapp2}</a></li>
               {CONTACT.schedules.map((s) => (
                 <li key={s.days}>
                   {s.days}: {s.hours}

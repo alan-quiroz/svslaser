@@ -1,10 +1,11 @@
 import { IMAGES } from '@/imageAssets';
 
 export const WHATSAPP_NUMBER = '5493413511365';
+export const WHATSAPP_NUMBER_2 = '5493413040747';
 
 export const CONTACT = {
   whatsapp: '+54 9 3413 51-1365',
-  phone: '+54 9 3413 04-0747',
+  whatsapp2: '+54 9 3413 04-0747',
   instagram: 'https://www.instagram.com/svslaser/',
   location: 'Villa Constitución, Santa Fe, Argentina',
   schedules: [{ days: 'Lunes a viernes', hours: '15:00 a 20:00' }],
@@ -12,8 +13,8 @@ export const CONTACT = {
 };
 
 /** Construye el enlace a WhatsApp con un mensaje precargado. */
-export function whatsappLink(message: string): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+export function whatsappLink(message: string, number = WHATSAPP_NUMBER): string {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
 export const NAV_LINKS = [
