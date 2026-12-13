@@ -6,7 +6,7 @@ const HERO_IMAGE =
   'https://images.pexels.com/photos/7254410/pexels-photo-7254410.jpeg?auto=compress&cs=tinysrgb&w=1200';
 
 export default function Hero() {
-  const { ref, className } = useReveal<HTMLDivElement>();
+  const { ref, className } = useReveal<HTMLDivElement>({ desktopThreshold: 0.05 });
 
   return (
     <section id="inicio" className="relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">

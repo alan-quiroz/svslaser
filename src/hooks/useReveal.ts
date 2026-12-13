@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
  * Attaches the reveal-on-scroll behaviour to a section wrapper.
  * Respects prefers-reduced-motion via CSS (`.reveal` is disabled there).
  */
-export function useReveal<T extends HTMLElement = HTMLDivElement>() {
+export function useReveal<T extends HTMLElement = HTMLDivElement>(options?: { desktopThreshold?: number }) {
   const ref = useRef<T | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -20,7 +20,14 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>() {
           }
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
+      {
+        threshold:
+          options?.desktopThreshold !== undefined &&
+          window.matchMedia('(min-width: 1024px)').matches
+            ? options.desktopThreshold
+            : 0.15,
+        rootMargin: '0px 0px -40px 0px',
+      },
     );
     observer.observe(node);
     return () => observer.disconnect();
