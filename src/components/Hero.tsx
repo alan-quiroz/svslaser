@@ -1,9 +1,7 @@
 import { ArrowRight, Play, Crosshair } from 'lucide-react';
 import { HERO, whatsappLink } from '@/content';
+import { IMAGES } from '@/imageAssets';
 import { useReveal } from '@/hooks/useReveal';
-
-const HERO_IMAGE =
-  'https://images.pexels.com/photos/7254410/pexels-photo-7254410.jpeg?auto=compress&cs=tinysrgb&w=1200';
 
 export default function Hero() {
   const { ref, className } = useReveal<HTMLDivElement>({ desktopThreshold: 0.05 });
@@ -66,10 +64,16 @@ export default function Hero() {
             <div className="absolute -inset-4 rounded-[2rem] bg-ember-500/15 blur-3xl" aria-hidden />
             <figure className="relative overflow-hidden rounded-[1.75rem] border border-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
               <img
-                src={HERO_IMAGE}
-                alt="Máquina de grabado láser trabajando con luz azul de precisión"
+                src={IMAGES.hero.src}
+                srcSet={IMAGES.hero.srcSet}
+                sizes={IMAGES.hero.sizes}
+                width={IMAGES.hero.width}
+                height={IMAGES.hero.height}
+                alt="Selección de piezas personalizadas trabajadas con láser"
                 className="aspect-[4/3] w-full object-cover"
                 loading="eager"
+                fetchPriority="high"
+                decoding="async"
               />
               <div
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent"

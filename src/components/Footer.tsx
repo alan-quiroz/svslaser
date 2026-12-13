@@ -63,7 +63,8 @@ export default function Footer() {
             </p>
             <ul className="mt-5 space-y-3 text-sm text-slate-400">
               <li>{CONTACT.location}</li>
-              <li>{CONTACT.email}</li>
+              <li><a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-ember-300">{CONTACT.email}</a></li>
+              <li><a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`} className="transition-colors hover:text-ember-300">{CONTACT.phone}</a></li>
               {CONTACT.schedules.map((s) => (
                 <li key={s.days}>
                   {s.days}: {s.hours}

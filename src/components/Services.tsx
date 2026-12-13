@@ -30,10 +30,15 @@ export default function Services() {
             >
               <div className="relative overflow-hidden">
                 <img
-                  src={service.image}
+                  src={service.image.src}
+                  srcSet={service.image.srcSet}
+                  sizes={service.image.sizes}
+                  width={service.image.width}
+                  height={service.image.height}
                   alt={service.imageAlt}
                   className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div
                   className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/20 to-transparent"

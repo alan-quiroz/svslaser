@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { MessageCircle, Instagram, MapPin, Clock, Mail, Send, CheckCircle2 } from 'lucide-react';
+import { MessageCircle, Instagram, MapPin, Clock, Mail, PhoneCall, Send, CheckCircle2 } from 'lucide-react';
 import { CONTACT, whatsappLink } from '@/content';
 import { useReveal } from '@/hooks/useReveal';
 import SectionHeading from '@/components/SectionHeading';
@@ -91,6 +91,19 @@ export default function Contact() {
             </a>
 
             <a
+              href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}
+              className="group flex items-center gap-4 rounded-2xl border border-white/8 bg-ink-900/70 p-5 transition-all duration-300 hover:border-ember-400/40"
+            >
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ember-400/10 text-ember-300">
+                <PhoneCall className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-white">Teléfono</p>
+                <p className="text-sm text-slate-400">{CONTACT.phone}</p>
+              </div>
+            </a>
+
+            <a
               href={CONTACT.instagram}
               target="_blank"
               rel="noopener noreferrer"
@@ -135,7 +148,9 @@ export default function Contact() {
               </span>
               <div>
                 <p className="text-sm font-semibold text-white">Email</p>
-                <p className="text-sm text-slate-400">{CONTACT.email}</p>
+                <a href={`mailto:${CONTACT.email}`} className="text-sm text-slate-400 transition-colors hover:text-ember-300">
+                  {CONTACT.email}
+                </a>
               </div>
             </div>
           </div>

@@ -1,11 +1,14 @@
+import { IMAGES } from '@/imageAssets';
+
 export const WHATSAPP_NUMBER = '5493413511365';
 
 export const CONTACT = {
   whatsapp: '+54 9 3413 51-1365',
-  instagram: 'https://instagram.com/[dato-pendiente]',
+  phone: '+54 9 3413 04-0747',
+  instagram: 'https://www.instagram.com/svslaser/',
   location: 'Villa Constitución, Santa Fe, Argentina',
   schedules: [{ days: 'Lunes a viernes', hours: '15:00 a 20:00' }],
-  email: 'Pendiente',
+  email: 'svslaser.vc@gmail.com',
 };
 
 /** Construye el enlace a WhatsApp con un mensaje precargado. */
@@ -34,83 +37,50 @@ export interface Service {
   name: string;
   description: string;
   benefit: string;
-  image: string;
+  image: (typeof IMAGES.services)[number];
   imageAlt: string;
 }
 
 /** Servicios disponibles. */
 export const SERVICES: Service[] = [
   {
-    name: 'Servicio 1',
-    description: 'Servicios de tecnología láser para proyectos personalizados.',
+    name: 'Piezas personalizadas',
+    description: 'Corte y grabado láser para regalos y objetos personalizados.',
     benefit: 'Atención personalizada y terminación cuidada.',
-    image:
-      'https://images.pexels.com/photos/7254428/pexels-photo-7254428.jpeg?auto=compress&cs=tinysrgb&w=900',
-    imageAlt: 'Máquina láser trabajando sobre una pieza de madera',
+    image: IMAGES.services[0],
+    imageAlt: 'Piezas personalizadas de madera cortadas y grabadas con láser',
   },
   {
-    name: 'Servicio 2',
-    description: 'Servicios de tecnología láser para proyectos personalizados.',
+    name: 'Diseños decorativos',
+    description: 'Piezas decorativas y diseños especiales trabajados en madera.',
     benefit: 'Atención personalizada y terminación cuidada.',
-    image:
-      'https://images.pexels.com/photos/7254410/pexels-photo-7254410.jpeg?auto=compress&cs=tinysrgb&w=900',
-    imageAlt: 'Máquina de grabado láser en funcionamiento',
+    image: IMAGES.services[1],
+    imageAlt: 'Trabajos decorativos cortados en madera con tecnología láser',
   },
   {
-    name: 'Servicio 3',
-    description: 'Servicios de tecnología láser para proyectos personalizados.',
+    name: 'Grabados personalizados',
+    description: 'Grabados láser para mates, recuerdos y objetos personales.',
     benefit: 'Atención personalizada y terminación cuidada.',
-    image:
-      'https://images.pexels.com/photos/7254420/pexels-photo-7254420.jpeg?auto=compress&cs=tinysrgb&w=900',
-    imageAlt: 'Grabadora láser de precisión enfocando una superficie',
+    image: IMAGES.services[2],
+    imageAlt: 'Mate personalizado con grabado láser',
   },
 ];
 
 export interface GalleryItem {
   src: string;
+  srcSet: string;
+  sizes: string;
+  width: number;
+  height: number;
   alt: string;
-  /** Alto relativo para la grilla tipo masonry: 1 = normal, 2 = más alta. */
   tall?: boolean;
 }
 
 /** Galería de trabajos. */
-export const GALLERY: GalleryItem[] = [
-  {
-    src: 'https://images.pexels.com/photos/7254410/pexels-photo-7254410.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de referencia de un trabajo de tecnología láser',
-  },
-  {
-    src: 'https://images.pexels.com/photos/29988985/pexels-photo-29988985.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de referencia de un trabajo de tecnología láser',
-    tall: true,
-  },
-  {
-    src: 'https://images.pexels.com/photos/7254467/pexels-photo-7254467.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de referencia de un trabajo de tecnología láser',
-  },
-  {
-    src: 'https://images.pexels.com/photos/13625514/pexels-photo-13625514.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de referencia de un trabajo de tecnología láser',
-    tall: true,
-  },
-  {
-    src: 'https://images.pexels.com/photos/7254419/pexels-photo-7254419.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de referencia de un trabajo de tecnología láser',
-  },
-  {
-    src: 'https://images.pexels.com/photos/30983996/pexels-photo-30983996.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de referencia de un trabajo de tecnología láser',
-    tall: true,
-  },
-  {
-    src: 'https://images.pexels.com/photos/7254457/pexels-photo-7254457.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de referencia de un trabajo de tecnología láser',
-  },
-  {
-    src: 'https://images.pexels.com/photos/29988988/pexels-photo-29988988.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de referencia de un trabajo de tecnología láser',
-  },
-];
+export const GALLERY: GalleryItem[] = IMAGES.gallery.map((image) => ({
+  ...image,
+  tall: image.height / image.width > 1.35,
+}));
 
 export const ABOUT = {
   title: 'Sobre nosotros',

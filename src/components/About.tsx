@@ -1,10 +1,8 @@
 import { Crosshair } from 'lucide-react';
 import { ABOUT } from '@/content';
+import { IMAGES } from '@/imageAssets';
 import { useReveal } from '@/hooks/useReveal';
 import SectionHeading from '@/components/SectionHeading';
-
-const ABOUT_IMAGE =
-  'https://images.pexels.com/photos/7254462/pexels-photo-7254462.jpeg?auto=compress&cs=tinysrgb&w=1000';
 
 export default function About() {
   const image = useReveal<HTMLDivElement>();
@@ -25,10 +23,15 @@ export default function About() {
             />
             <figure className="relative overflow-hidden rounded-[1.75rem] border border-white/10">
               <img
-                src={ABOUT_IMAGE}
-                alt="Equipo de grabado láser de precisión en funcionamiento"
+                src={IMAGES.about.src}
+                srcSet={IMAGES.about.srcSet}
+                sizes={IMAGES.about.sizes}
+                width={IMAGES.about.width}
+                height={IMAGES.about.height}
+                alt="Mate de madera con grabado personalizado"
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"
+                decoding="async"
               />
               <div
                 className="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent"

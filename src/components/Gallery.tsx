@@ -41,7 +41,7 @@ export default function Gallery() {
           <SectionHeading
             eyebrow="Trabajos"
             title="Nuestro portfolio"
-            description="Una muestra de los trabajos realizados. Las imágenes actuales son de referencia mientras cargamos las fotografías reales del taller."
+            description="Una selección de trabajos personalizados realizados con tecnología láser."
           />
         </div>
 
@@ -59,11 +59,14 @@ export default function Gallery() {
             >
               <img
                 src={item.src}
+                srcSet={item.srcSet}
+                sizes={item.sizes}
+                width={item.width}
+                height={item.height}
                 alt={item.alt}
-                className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                  item.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'
-                }`}
+                className="h-auto w-full transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
+                decoding="async"
               />
               <div
                 className="absolute inset-0 flex items-center justify-center bg-ink-950/0 opacity-0 transition-all duration-300 group-hover:bg-ink-950/40 group-hover:opacity-100"
@@ -126,7 +129,11 @@ export default function Gallery() {
             <img
               src={GALLERY[active].src}
               alt={GALLERY[active].alt}
+              width={GALLERY[active].width}
+              height={GALLERY[active].height}
               className="max-h-[80vh] w-auto max-w-full rounded-2xl border border-white/10 object-contain shadow-2xl"
+              loading="eager"
+              decoding="async"
             />
             <figcaption className="mt-4 text-center text-sm text-slate-400">
               {GALLERY[active].alt}
