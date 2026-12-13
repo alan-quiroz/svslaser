@@ -81,34 +81,34 @@ export const GALLERY: GalleryItem[] = [
   },
   {
     src: 'https://images.pexels.com/photos/29988985/pexels-photo-29988985.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de archivo de referencia — reemplazar por foto real del trabajo',
+    alt: 'Imagen de referencia de un trabajo de tecnología láser',
     tall: true,
   },
   {
     src: 'https://images.pexels.com/photos/7254467/pexels-photo-7254467.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de archivo de referencia — reemplazar por foto real del trabajo',
+    alt: 'Imagen de referencia de un trabajo de tecnología láser',
   },
   {
     src: 'https://images.pexels.com/photos/13625514/pexels-photo-13625514.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de archivo de referencia — reemplazar por foto real del trabajo',
+    alt: 'Imagen de referencia de un trabajo de tecnología láser',
     tall: true,
   },
   {
     src: 'https://images.pexels.com/photos/7254419/pexels-photo-7254419.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de archivo de referencia — reemplazar por foto real del trabajo',
+    alt: 'Imagen de referencia de un trabajo de tecnología láser',
   },
   {
     src: 'https://images.pexels.com/photos/30983996/pexels-photo-30983996.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de archivo de referencia — reemplazar por foto real del trabajo',
+    alt: 'Imagen de referencia de un trabajo de tecnología láser',
     tall: true,
   },
   {
     src: 'https://images.pexels.com/photos/7254457/pexels-photo-7254457.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de archivo de referencia — reemplazar por foto real del trabajo',
+    alt: 'Imagen de referencia de un trabajo de tecnología láser',
   },
   {
     src: 'https://images.pexels.com/photos/29988988/pexels-photo-29988988.jpeg?auto=compress&cs=tinysrgb&w=900',
-    alt: 'Imagen de archivo de referencia — reemplazar por foto real del trabajo',
+    alt: 'Imagen de referencia de un trabajo de tecnología láser',
   },
 ];
 
