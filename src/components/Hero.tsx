@@ -2,12 +2,14 @@ import { ArrowRight, Play, Crosshair } from 'lucide-react';
 import { HERO, whatsappLink } from '@/content';
 import { IMAGES } from '@/imageAssets';
 import { useReveal } from '@/hooks/useReveal';
+import HeroIntro from '@/components/HeroIntro';
 
 export default function Hero() {
   const { ref, className } = useReveal<HTMLDivElement>({ desktopThreshold: 0.05 });
 
   return (
-    <section id="inicio" className="relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
+    <section id="inicio" className="relative isolate overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
+      <HeroIntro />
       {/* Ambient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -top-40 left-1/2 h-[34rem] w-[54rem] -translate-x-1/2 rounded-full bg-ember-500/15 blur-[140px]" />
