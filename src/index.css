@@ -44,9 +44,12 @@
 
 /* SVSLASER product engraving reveal, scoped to the Hero image */
 .hero-product-visual {
-  --reveal-duration: 3.8s;
+  --reveal-duration: 3.5s;
+  --rebuild-duration: 1.8s;
   --scan-start: -12%;
   --scan-end: 112%;
+  --scan-angle: -8deg;
+  --rebuild-delay: 3.5s;
   position: relative;
   z-index: 1;
   width: 100%;
@@ -72,10 +75,19 @@
   animation: product-materialize var(--reveal-duration) cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+.hero-product-visual__mobile-effects,
 .hero-product-visual__side-light,
 .hero-product-visual__warmth {
   position: absolute;
   inset: 0;
+  pointer-events: none;
+}
+
+.hero-product-visual__mobile-effects {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -102,7 +114,7 @@
   width: 116%;
   height: 100%;
   pointer-events: none;
-  transform: translate3d(0, var(--scan-start), 0) rotate(-8deg);
+  transform: translate3d(0, var(--scan-start), 0) rotate(var(--scan-angle));
   transform-origin: center;
   will-change: transform, opacity;
   animation: product-scan-position var(--reveal-duration) cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -160,10 +172,9 @@
 .hero-product-visual__particles span:nth-child(7) { --px: 69%; --py: 81%; --ps: 2px; --pd: 1.7s; --delay: 1.65s; }
 
 @keyframes product-materialize {
-  0%, 14% { opacity: 0.4; filter: brightness(0.42) saturate(0.78); clip-path: inset(0 0 100% 0); }
-  68% { opacity: 0.92; filter: brightness(0.9) saturate(0.96); clip-path: inset(0 0 2% 0); }
-  80% { opacity: 1; filter: brightness(1.06) saturate(1); clip-path: inset(0); }
-  90%, 100% { opacity: 1; filter: brightness(1) saturate(1); clip-path: inset(0); }
+  0%, 12% { opacity: 0.28; filter: brightness(0.28) saturate(0.72); clip-path: inset(0 0 100% 0); }
+  62% { opacity: 0.9; filter: brightness(0.9) saturate(0.96); clip-path: inset(0 0 2% 0); }
+  76%, 100% { opacity: 1; filter: brightness(1) saturate(1); clip-path: inset(0); }
 }
 
 @keyframes product-side-light {
@@ -180,15 +191,15 @@
 }
 
 @keyframes product-scan-position {
-  0%, 12% { transform: translate3d(0, var(--scan-start), 0) rotate(-8deg); opacity: 0; }
+  0%, 12% { transform: translate3d(0, var(--scan-start), 0) rotate(var(--scan-angle)); opacity: 0; }
   20% { opacity: 1; }
-  68% { transform: translate3d(0, var(--scan-end), 0) rotate(-8deg); opacity: 0.95; }
-  78%, 100% { transform: translate3d(0, var(--scan-end), 0) rotate(-8deg); opacity: 0; }
+  62% { transform: translate3d(0, var(--scan-end), 0) rotate(var(--scan-angle)); opacity: 0.95; }
+  70%, 100% { transform: translate3d(0, var(--scan-end), 0) rotate(var(--scan-angle)); opacity: 0; }
 }
 
 @keyframes product-particles-show {
-  0%, 24% { opacity: 0; }
-  48%, 73% { opacity: 1; }
+  0%, 18% { opacity: 0; }
+  42%, 74% { opacity: 1; }
   100% { opacity: 0; }
 }
 
@@ -200,6 +211,64 @@
 
 .hero-product-stack {
   isolation: isolate;
+}
+
+.hero-product-visual__rebuild-grid {
+  position: absolute;
+  z-index: 6;
+  inset: -12%;
+  opacity: 0;
+  background-image:
+    linear-gradient(rgba(252, 180, 44, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(252, 180, 44, 0.2) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse at 50% 53%, #000 2%, transparent 72%);
+  animation: product-rebuild-grid var(--rebuild-duration) ease-out var(--rebuild-delay) both;
+}
+
+.hero-product-visual__rebuild-traces {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  opacity: 0;
+  animation: product-rebuild-show var(--rebuild-duration) ease-out var(--rebuild-delay) both;
+}
+
+.hero-product-visual__rebuild-traces span {
+  position: absolute;
+  width: 42%;
+  height: 1px;
+  left: 29%;
+  top: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255, 229, 177, 0.95), rgba(252, 180, 44, 0.7), transparent);
+  box-shadow: 0 0 9px rgba(252, 180, 44, 0.7);
+  transform-origin: center;
+  animation: product-rebuild-trace var(--rebuild-duration) ease-out var(--rebuild-delay) both;
+}
+
+.hero-product-visual__rebuild-traces span:nth-child(1) { --trace-angle: 28deg; }
+.hero-product-visual__rebuild-traces span:nth-child(2) { --trace-angle: -28deg; }
+.hero-product-visual__rebuild-traces span:nth-child(3) { --trace-angle: 64deg; width: 28%; left: 36%; }
+.hero-product-visual__rebuild-traces span:nth-child(4) { --trace-angle: -64deg; width: 28%; left: 36%; }
+
+@keyframes product-rebuild-grid {
+  0%, 16% { opacity: 0; transform: scale(1.16) rotate(-3deg); }
+  38% { opacity: 0.42; }
+  74% { opacity: 0.2; transform: scale(1) rotate(0); }
+  100% { opacity: 0; transform: scale(0.98); }
+}
+
+@keyframes product-rebuild-show {
+  0%, 12% { opacity: 0; }
+  34%, 68% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes product-rebuild-trace {
+  0%, 12% { opacity: 0; transform: rotate(var(--trace-angle)) scaleX(0.2); }
+  36% { opacity: 0.9; transform: rotate(var(--trace-angle)) scaleX(1); }
+  70% { opacity: 0.32; transform: rotate(var(--trace-angle)) scaleX(0.86); }
+  100% { opacity: 0; transform: rotate(var(--trace-angle)) scaleX(1.06); }
 }
 
 .hero-product-visual:hover {
@@ -216,27 +285,64 @@
   .hero-product-stack { z-index: 2; }
 
   .hero-product-visual {
-    --reveal-duration: 3.4s;
+    --reveal-duration: 3.1s;
+    --rebuild-duration: 1.55s;
+    --rebuild-delay: 3.1s;
     --scan-start: -10%;
     --scan-end: 110%;
+    --scan-angle: -5deg;
   }
 
   .hero-product-visual__scan-glow { height: 25%; filter: blur(9px); }
   .hero-product-visual__particles span:nth-child(n + 5) { display: none; }
+  .hero-product-visual__rebuild-grid { background-size: 14px 14px; }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .hero-product-visual {
+    --reveal-duration: 3.4s;
+    --rebuild-duration: 1.6s;
+    --rebuild-delay: 3.4s;
+    --scan-angle: -6deg;
+    width: min(100%, 30rem);
+    margin-inline: auto;
+  }
+
+  .hero-product-visual__particles span:nth-child(n + 6) { display: none; }
 }
 
 @media (min-width: 1024px) {
   .hero-product-stack { z-index: 2; }
 
   .hero-product-visual {
-    --reveal-duration: 4.2s;
-    --scan-start: -14%;
-    --scan-end: 114%;
+    --scan-start: 0%;
+    --scan-end: 0%;
+    --scan-angle: 0deg;
     width: min(100%, calc((100svh - 9rem) * 0.75));
     margin-inline: auto;
   }
 
-  .hero-product-visual__scan-glow { height: 20%; filter: blur(16px); }
+  .hero-product-visual__image {
+    clip-path: none;
+    filter: none;
+    animation: none;
+  }
+
+  .hero-product-visual__mobile-effects,
+  .hero-product-visual__side-light,
+  .hero-product-visual__warmth,
+  .hero-product-visual__scan-track,
+  .hero-product-visual__particles,
+  .hero-product-visual__rebuild-grid,
+  .hero-product-visual__rebuild-traces {
+    display: none;
+    animation: none;
+  }
+
+  .hero-product-stack.animate-float {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -246,14 +352,24 @@
     filter: none;
   }
 
+  .hero-product-visual__mobile-effects,
   .hero-product-visual__side-light,
   .hero-product-visual__warmth,
+  .hero-product-visual__scan-track,
   .hero-product-visual__scan-glow,
   .hero-product-visual__laser,
   .hero-product-visual__particles,
-  .hero-product-visual__particles span {
+  .hero-product-visual__particles span,
+  .hero-product-visual__rebuild-grid,
+  .hero-product-visual__rebuild-traces,
+  .hero-product-visual__rebuild-traces span {
     animation: none;
     opacity: 0;
+  }
+
+  .hero-product-stack.animate-float {
+    animation: none;
+    will-change: auto;
   }
 }
 
