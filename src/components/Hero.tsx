@@ -2,14 +2,13 @@ import { ArrowRight, Play, Crosshair } from 'lucide-react';
 import { HERO, whatsappLink } from '@/content';
 import { IMAGES } from '@/imageAssets';
 import { useReveal } from '@/hooks/useReveal';
-import HeroIntro from '@/components/HeroIntro';
+import HeroProductVisual from '@/components/HeroProductVisual';
 
 export default function Hero() {
   const { ref, className } = useReveal<HTMLDivElement>({ desktopThreshold: 0.05 });
 
   return (
     <section id="inicio" className="relative isolate overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
-      <HeroIntro />
       {/* Ambient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -top-40 left-1/2 h-[34rem] w-[54rem] -translate-x-1/2 rounded-full bg-ember-500/15 blur-[140px]" />
@@ -62,34 +61,12 @@ export default function Hero() {
 
         {/* Visual composition */}
         <div className="relative mx-auto w-full max-w-lg lg:max-w-[min(100%,36rem)]">
-          <div className="animate-float relative">
+          <div className="hero-product-stack animate-float relative">
             <div className="absolute -inset-4 rounded-[2rem] bg-ember-500/15 blur-3xl" aria-hidden />
-            <figure className="hero-visual-frame relative overflow-hidden rounded-[1.75rem] border border-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
-              <img
-                src={IMAGES.hero.src}
-                srcSet={IMAGES.hero.srcSet}
-                sizes={IMAGES.hero.sizes}
-                width={IMAGES.hero.width}
-                height={IMAGES.hero.height}
-                alt="Selección de piezas personalizadas trabajadas con láser"
-                className="aspect-[4/3] w-full object-cover"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent"
-                aria-hidden
-              />
-              {/* Scan line */}
-              <div
-                className="animate-scan pointer-events-none absolute left-0 h-px w-full bg-ember-300/80 shadow-[0_0_16px_2px_rgba(252,180,44,0.7)]"
-                aria-hidden
-              />
-            </figure>
+            <HeroProductVisual image={IMAGES.gallery[14]} />
 
             {/* Floating spec card */}
-            <div className="absolute -bottom-6 -left-2 rounded-2xl border border-white/10 bg-ink-900/90 px-5 py-4 backdrop-blur-md sm:-left-6">
+            <div className="absolute -bottom-6 -left-2 z-10 rounded-2xl border border-white/10 bg-ink-900/90 px-5 py-4 backdrop-blur-md sm:-left-6">
               <p className="font-mono text-[0.65rem] uppercase tracking-[0.3em] text-ember-300">
                 SVSLASER
               </p>
