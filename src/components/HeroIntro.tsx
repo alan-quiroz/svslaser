@@ -1,5 +1,19 @@
+import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
+
 export default function HeroIntro() {
-  return (
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      document.documentElement.classList.add('hero-intro-finished');
+    }, 4300);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  if (typeof document === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return null;
+  }
+
+  return createPortal(
     <div className="hero-intro" aria-hidden="true">
       <div className="hero-intro__atmosphere" />
       <div className="hero-intro__scan" />
@@ -16,6 +30,7 @@ export default function HeroIntro() {
         </p>
         <span className="hero-intro__rule" />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

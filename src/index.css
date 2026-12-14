@@ -45,8 +45,8 @@
 /* SVSLASER cinematic intro, scoped to the Hero only */
 .hero-intro {
   --intro-duration: 3.6s;
-  position: absolute;
-  z-index: 20;
+  position: fixed;
+  z-index: 100;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
@@ -69,7 +69,7 @@
   position: absolute;
   top: -24%;
   left: 50%;
-  width: min(82vw, 72rem);
+  width: min(125vw, 96rem);
   height: 1px;
   opacity: 0;
   transform: translate3d(-50%, -30vh, 0) rotate(-18deg);
@@ -221,12 +221,19 @@
 
 @media (min-width: 1024px) {
   .hero-intro { --intro-duration: 4s; }
-  .hero-intro__identity { transform: translate3d(calc(-50% + 4vw), -50%, 0); }
+  .hero-intro__scan { width: min(150vw, 120rem); }
+  .hero-intro__wordmark { font-size: clamp(4.5rem, 8vw, 7.5rem); }
+  .hero-intro__identity { transform: translate3d(-50%, -50%, 0); }
   @keyframes intro-identity {
-    0%, 27% { opacity: 0; transform: translate3d(calc(-50% + 4vw), calc(-50% + 10px), 0); filter: blur(7px); }
-    43%, 64% { opacity: 1; transform: translate3d(calc(-50% + 4vw), -50%, 0); filter: blur(0); }
-    76%, 100% { opacity: 0; transform: translate3d(calc(-50% + 4vw), calc(-50% - 5px), 0); filter: blur(2px); }
+    0%, 27% { opacity: 0; transform: translate3d(-50%, calc(-50% + 10px), 0); filter: blur(7px); }
+    43%, 64% { opacity: 1; transform: translate3d(-50%, -50%, 0); filter: blur(0); }
+    76%, 100% { opacity: 0; transform: translate3d(-50%, calc(-50% - 5px), 0); filter: blur(2px); }
   }
+}
+
+html.hero-intro-finished .hero-intro {
+  visibility: hidden;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
