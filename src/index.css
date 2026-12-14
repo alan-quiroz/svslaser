@@ -42,6 +42,169 @@
   }
 }
 
+/* Mobile-only SVSLASER cinematic opening. The desktop Hero remains untouched. */
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .mobile-hero-intro {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    isolation: isolate;
+    background: #050403;
+    animation: mobile-intro-dismiss 3.6s cubic-bezier(0.72, 0, 0.25, 1) 0.12s both;
+  }
+
+  .mobile-hero-intro__light {
+    position: absolute;
+    inset: -15%;
+    opacity: 0;
+    background:
+      radial-gradient(ellipse at 50% 53%, rgba(252, 180, 44, 0.2), transparent 39%),
+      linear-gradient(135deg, transparent 24%, rgba(231, 77, 2, 0.08) 50%, transparent 76%);
+    animation: mobile-intro-light 3.6s ease-out both;
+  }
+
+  .mobile-hero-intro__beam {
+    position: absolute;
+    top: 0;
+    left: -36%;
+    width: 172%;
+    height: 2px;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, rgba(252, 180, 44, 0.22) 12%, #fff0cb 49%, #fcb42c 52%, rgba(231, 77, 2, 0.16) 88%, transparent);
+    box-shadow: 0 0 10px 2px rgba(252, 180, 44, 0.72), 0 0 30px 6px rgba(231, 77, 2, 0.3);
+    transform: translate3d(0, -20vh, 0) rotate(-17deg);
+    transform-origin: center;
+    animation: mobile-intro-beam 2.5s cubic-bezier(0.35, 0, 0.2, 1) 0.22s both;
+  }
+
+  .mobile-hero-intro__particles {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: mobile-intro-particles 3.1s ease-out 0.35s both;
+  }
+
+  .mobile-hero-intro__particles span {
+    position: absolute;
+    top: var(--spark-y);
+    left: var(--spark-x);
+    width: var(--spark-size);
+    height: var(--spark-size);
+    border-radius: 50%;
+    background: #fcd28f;
+    box-shadow: 0 0 9px 2px rgba(252, 180, 44, 0.62);
+    animation: mobile-intro-spark 1.8s ease-out var(--spark-delay) both;
+  }
+
+  .mobile-hero-intro__particles span:nth-child(1) { --spark-x: 16%; --spark-y: 33%; --spark-size: 2px; --spark-delay: 0.7s; }
+  .mobile-hero-intro__particles span:nth-child(2) { --spark-x: 81%; --spark-y: 28%; --spark-size: 1.5px; --spark-delay: 0.9s; }
+  .mobile-hero-intro__particles span:nth-child(3) { --spark-x: 24%; --spark-y: 69%; --spark-size: 1px; --spark-delay: 1.05s; }
+  .mobile-hero-intro__particles span:nth-child(4) { --spark-x: 76%; --spark-y: 72%; --spark-size: 2px; --spark-delay: 0.8s; }
+  .mobile-hero-intro__particles span:nth-child(5) { --spark-x: 57%; --spark-y: 21%; --spark-size: 1px; --spark-delay: 1.15s; }
+  .mobile-hero-intro__particles span:nth-child(6) { --spark-x: 91%; --spark-y: 54%; --spark-size: 1px; --spark-delay: 0.95s; }
+
+  .mobile-hero-intro__brand {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    justify-items: center;
+    gap: clamp(0.65rem, 3vw, 1rem);
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    text-align: center;
+    opacity: 0;
+    transform: translate3d(-50%, calc(-50% + 12px), 0);
+    animation: mobile-intro-brand 3.6s ease-out 0.1s both;
+  }
+
+  .mobile-hero-intro__brand > span {
+    color: #fcd28f;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(0.52rem, 2.4vw, 0.68rem);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .mobile-hero-intro__brand strong {
+    color: #fff;
+    font-family: 'Space Grotesk', 'Sora', sans-serif;
+    font-size: clamp(2.4rem, 12vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: clamp(0.12em, 1.5vw, 0.2em);
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(252, 180, 44, 0.24);
+  }
+
+  .mobile-hero-intro__brand strong span { color: #fcb42c; }
+
+  .mobile-hero-intro__brand i {
+    width: clamp(2.5rem, 16vw, 4rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #fcb42c, transparent);
+    transform: scaleX(0);
+    animation: mobile-intro-rule 3.6s ease-out both;
+  }
+
+  .mobile-hero-intro__dissolve {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(ellipse at 50% 50%, transparent 8%, rgba(5, 4, 3, 0.85) 100%);
+    animation: mobile-intro-dissolve 3.6s ease-in-out both;
+  }
+
+  @keyframes mobile-intro-dismiss {
+    0%, 77% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+
+  @keyframes mobile-intro-light {
+    0%, 14% { opacity: 0; transform: scale(0.9); }
+    46%, 70% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.05); }
+  }
+
+  @keyframes mobile-intro-beam {
+    0%, 12% { opacity: 0; transform: translate3d(0, -18vh, 0) rotate(-17deg); }
+    22% { opacity: 1; }
+    61% { opacity: 0.92; transform: translate3d(0, 116vh, 0) rotate(-17deg); }
+    69%, 100% { opacity: 0; transform: translate3d(0, 126vh, 0) rotate(-17deg); }
+  }
+
+  @keyframes mobile-intro-particles {
+    0%, 20% { opacity: 0; }
+    44%, 72% { opacity: 0.9; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes mobile-intro-spark {
+    0%, 15% { opacity: 0; transform: translate3d(0, 7px, 0) scale(0.6); }
+    42% { opacity: 0.85; }
+    100% { opacity: 0; transform: translate3d(0, -16px, 0) scale(1); }
+  }
+
+  @keyframes mobile-intro-brand {
+    0%, 24% { opacity: 0; transform: translate3d(-50%, calc(-50% + 12px), 0); filter: blur(6px); }
+    44%, 68% { opacity: 1; transform: translate3d(-50%, -50%, 0); filter: blur(0); }
+    78%, 100% { opacity: 0; transform: translate3d(-50%, calc(-50% - 5px), 0); filter: blur(2px); }
+  }
+
+  @keyframes mobile-intro-rule {
+    0%, 38% { transform: scaleX(0); opacity: 0; }
+    52%, 69% { transform: scaleX(1); opacity: 1; }
+    80%, 100% { transform: scaleX(0.7); opacity: 0; }
+  }
+
+  @keyframes mobile-intro-dissolve {
+    0%, 68% { opacity: 0; }
+    78% { opacity: 0.65; }
+    100% { opacity: 0; }
+  }
+}
+
 /* SVSLASER product engraving reveal, scoped to the Hero image */
 .hero-product-visual {
   --reveal-duration: 3.5s;
