@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
  * Respects prefers-reduced-motion via CSS (`.reveal` is disabled there).
  */
 export function useReveal<T extends HTMLElement = HTMLDivElement>(options?: { desktopThreshold?: number }) {
+  const desktopThreshold = options?.desktopThreshold;
   const ref = useRef<T | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -22,16 +23,16 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(options?: { de
       },
       {
         threshold:
-          options?.desktopThreshold !== undefined &&
+          desktopThreshold !== undefined &&
           window.matchMedia('(min-width: 1024px)').matches
-            ? options.desktopThreshold
+            ? desktopThreshold
             : 0.15,
         rootMargin: '0px 0px -40px 0px',
       },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [desktopThreshold]);
 
   return { ref, className: visible ? 'reveal reveal-visible' : 'reveal' };
 }

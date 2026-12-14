@@ -59,10 +59,10 @@ export default function Hero() {
         </div>
 
         {/* Visual composition */}
-        <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-lg lg:max-w-[min(100%,36rem)]">
           <div className="animate-float relative">
             <div className="absolute -inset-4 rounded-[2rem] bg-ember-500/15 blur-3xl" aria-hidden />
-            <figure className="relative overflow-hidden rounded-[1.75rem] border border-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+            <figure className="hero-visual-frame relative overflow-hidden rounded-[1.75rem] border border-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
               <img
                 src={IMAGES.hero.src}
                 srcSet={IMAGES.hero.srcSet}

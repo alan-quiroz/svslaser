@@ -85,26 +85,41 @@
 @keyframes float-slow {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-14px);
+    transform: translate3d(0, var(--float-distance, -14px), 0);
   }
 }
 
 @keyframes scan {
   0% {
-    top: -10%;
+    transform: translate3d(0, -100%, 0);
   }
   100% {
-    top: 110%;
+    transform: translate3d(0, 100%, 0);
   }
 }
 
 .animate-float {
+  --float-distance: -14px;
   animation: float-slow 7s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-scan {
+  top: 0;
   animation: scan 4.5s linear infinite;
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .animate-float {
+    --float-distance: -10px;
+    animation-duration: 8s;
+  }
+
+  .hero-visual-frame {
+    isolation: isolate;
+  }
 }

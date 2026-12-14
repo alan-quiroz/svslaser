@@ -19,17 +19,20 @@ function isValidEmail(value: string): boolean {
 
 function validate(values: FormState): FormErrors {
   const errors: FormErrors = {};
-  if (values.name.trim().length < 2) {
-    errors.name = 'Ingresá tu nombre.';
-  }
+  const name = values.name.trim();
   const contact = values.contact.trim();
-  const isEmail = isValidEmail(contact);
-  const isPhone = /^\+?[\d\s()-]{7,20}$/.test(contact);
-  if (!isEmail && !isPhone) {
-    errors.contact = 'Ingresá un email o teléfono válido.';
+  const message = values.message.trim();
+
+  if (name.length < 2 || name.length > 100) {
+    errors.name = 'Ingresá un nombre de entre 2 y 100 caracteres.';
   }
-  if (values.message.trim().length < 10) {
-    errors.message = 'Contanos brevemente tu proyecto (mínimo 10 caracteres).';
+  const isEmail = contact.length <= 254 && isValidEmail(contact);
+  const isPhone = contact.length <= 20 && /^\+?[\d\s()-]{7,20}$/.test(contact);
+  if (!isEmail && !isPhone) {
+    errors.contact = 'Ingresá un email válido o un teléfono de hasta 20 caracteres.';
+  }
+  if (message.length < 10 || message.length > 2000) {
+    errors.message = 'La consulta debe tener entre 10 y 2000 caracteres.';
   }
   return errors;
 }
@@ -191,6 +194,8 @@ export default function Contact() {
                   value={values.name}
                   onChange={(e) => set('name')(e.target.value)}
                   placeholder="Tu nombre"
+                  maxLength={100}
+                  autoComplete="name"
                   className={inputClass(Boolean(errors.name))}
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'contact-name-error' : undefined}
@@ -212,6 +217,8 @@ export default function Contact() {
                   value={values.contact}
                   onChange={(e) => set('contact')(e.target.value)}
                   placeholder="tu@email.com o +54 9 11..."
+                  maxLength={254}
+                  autoComplete="email tel"
                   className={inputClass(Boolean(errors.contact))}
                   aria-invalid={Boolean(errors.contact)}
                   aria-describedby={errors.contact ? 'contact-channel-error' : undefined}
@@ -233,6 +240,7 @@ export default function Contact() {
                   onChange={(e) => set('message')(e.target.value)}
                   placeholder="Contanos qué necesitás..."
                   rows={5}
+                  maxLength={2000}
                   className={`${inputClass(Boolean(errors.message))} resize-none`}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
@@ -259,8 +267,8 @@ export default function Contact() {
                 >
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
                   {submittedVia === 'email'
-                    ? 'Abrimos Gmail con tu consulta lista para revisar y enviar.'
-                    : 'Abrimos WhatsApp con tu consulta lista para enviar.'}
+                    ? 'Gmail se abrió con la consulta preparada. Revisala y enviala desde tu cuenta.'
+                    : 'WhatsApp se abrió con la consulta preparada. Revisala y enviala desde la aplicación.'}
                 </p>
               )}
             </div>
